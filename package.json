@@ -1,0 +1,23 @@
+{
+  "name": "sql_mcp_agent",
+  "private": true,
+  "workspaces": [
+    "agent",
+    "mcp-server"
+  ],
+  "scripts": {
+    "build": "npm -w agent run build && npm -w mcp-server run build",
+    "dev": "concurrently \"npm -w mcp-server run dev\" \"npm -w agent run dev\"",
+    "start": "concurrently \"npm -w mcp-server start\" \"npm -w agent start\""
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  },
+  "version": "1.0.0",
+  "main": "index.js",
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": "",
+  "type": "module"
+}

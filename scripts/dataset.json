@@ -1,0 +1,51 @@
+[
+  {
+    "question": "مجموع مبلغ سفارش‌های مشتری Ali Reza چقدر است؟",
+    "expectedSql": "SELECT c.name, SUM(oi.quantity * oi.unit_price) AS total FROM customers c JOIN orders o ON o.customer_id = c.id JOIN order_items oi ON oi.order_id = o.id WHERE c.name = ? GROUP BY c.name;"
+  },
+  {
+    "question": "محصولات دسته Electronics را با قیمت بالاتر از 500 نشان بده.",
+    "expectedSql": "SELECT * FROM products WHERE category = ? AND price > ?;"
+  },
+  {
+    "question": "چند مشتری داریم؟",
+    "expectedSql": "SELECT COUNT(*) AS customer_count FROM customers;"
+  },
+  {
+    "question": "لیست سفارش‌های با وضعیت shipped را نشان بده.",
+    "expectedSql": "SELECT o.id, c.name AS customer_name, o.order_date, o.status FROM orders o JOIN customers c ON o.customer_id = c.id WHERE o.status = ?;"
+  },
+  {
+    "question": "مشتریانی که بیشتر از یک سفارش دارند را لیست کن.",
+    "expectedSql": "SELECT c.id, c.name, COUNT(o.id) AS order_count FROM customers c JOIN orders o ON o.customer_id = c.id GROUP BY c.id, c.name HAVING COUNT(o.id) > 1;"
+  },
+  {
+    "question": "میانگین قیمت محصولات هر دسته را محاسبه کن.",
+    "expectedSql": "SELECT category, AVG(price) AS avg_price FROM products GROUP BY category;"
+  },
+  {
+    "question": "محصولات پرطرفدار (بیشترین تعداد فروش) را نمایش بده.",
+    "expectedSql": "SELECT p.name, p.category, SUM(oi.quantity) AS total_sold FROM products p JOIN order_items oi ON oi.product_id = p.id GROUP BY p.id, p.name, p.category ORDER BY total_sold DESC LIMIT 5;"
+  },
+  {
+    "question": "سفارش‌های لغو شده در سپتامبر 2025 را پیدا کن.",
+    "expectedSql": "SELECT o.id, c.name AS customer_name, o.order_date FROM orders o JOIN customers c ON o.customer_id = c.id WHERE o.status = ? AND o.order_date >= ? AND o.order_date < ?;"
+  },
+  {
+    "question": "مشتریانی که هرگز سفارش ندادند.",
+    "expectedSql": "SELECT c.id, c.name, c.email FROM customers c LEFT JOIN orders o ON c.id = o.customer_id WHERE o.id IS NULL;"
+  },
+  {
+    "question": "سفارش‌های با جمع کل بالای 1000 تومان.",
+    "expectedSql": "SELECT o.id, o.order_date, SUM(oi.quantity * oi.unit_price) AS total_amount FROM orders o JOIN order_items oi ON oi.order_id = o.id GROUP BY o.id, o.order_date HAVING SUM(oi.quantity * oi.unit_price) > 1000;"
+  },
+  {
+    "question": "آخرین سفارش هر مشتری.",
+    "expectedSql": "SELECT c.name, MAX(o.order_date) AS last_order_date FROM customers c JOIN orders o ON o.customer_id = c.id GROUP BY c.id, c.name;"
+  },
+  {
+    "question": "محصولات دسته‌بندی‌شده بر اساس قیمت: ارزان (<100)، متوسط (100-300)، گران (>300).",
+    "expectedSql": "SELECT CASE WHEN price < 100 THEN 'ارزان' WHEN price <= 300 THEN 'متوسط' ELSE 'گران' END AS price_category, COUNT(*) AS product_count FROM products GROUP BY price_category;"
+  }
+]
+
